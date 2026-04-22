@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gayatri Electricals | Quality Electrical Solutions</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-blue: #0b192c;
+            --secondary-blue: #1e3e62;
+            --accent-yellow: #facc15;
+            --accent-glow: rgba(250, 204, 21, 0.5);
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #f1f5f9;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- UTILITY GRIDS --- */
+        .responsive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1.5rem 2rem;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .logo { color: var(--primary-blue); }
+        .logo span { color: var(--accent-yellow); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav.scrolled .nav-links a { color: var(--text-dark); }
+        .nav-links a:hover { color: var(--accent-yellow); }
+
+        .cart-btn {
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 1.4rem;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            display: none;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        nav.scrolled .mobile-toggle { color: var(--primary-blue); }
+
+        /* --- MOBILE APP BOTTOM NAVIGATION --- */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            justify-content: space-around;
+            padding: 0.8rem 0;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .bottom-nav a {
+            color: #64748b;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            gap: 4px;
+            transition: var(--transition);
+        }
+
+        .bottom-nav a i { font-size: 1.3rem; }
+        .bottom-nav a.active, .bottom-nav a:hover { color: var(--primary-blue); }
+        .bottom-nav a.active i { color: var(--accent-yellow); }
+        
+        .bottom-nav .cart-btn-mobile {
+            position: relative;
+            background: none;
+            border: none;
+            color: #64748b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            gap: 4px;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+            background: url('https://images.unsplash.com/photo-1555664424-778a1e5e1b48?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(11, 25, 44, 0.95) 0%, rgba(30, 62, 98, 0.6) 50%, rgba(11, 25, 44, 0.95) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--text-light);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .glow-text {
+            color: var(--accent-yellow);
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(250, 204, 21, 0.7);
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-light);
+            border: 2px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+
+        /* --- PRODUCT FILTER SECTION --- */
+        #shop {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--bg-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .shop-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-group { margin-bottom: 1.5rem; }
+        .filter-group h4 { margin-bottom: 0.5rem; color: var(--secondary-blue); }
+        
+        .search-bar, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            outline: none;
+            background: white;
+            transition: var(--transition);
+        }
+
+        .search-bar:focus, select:focus { border-color: var(--accent-yellow); box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.2); }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .product-info { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+        
+        .product-category {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+            color: var(--primary-blue);
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            background: var(--bg-light);
+            border: 1px solid var(--primary-blue);
+            color: var(--primary-blue);
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* --- CART MODAL --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(11, 25, 44, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cart-overlay.active { display: block; opacity: 1; }
+
+        .cart-modal {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            z-index: 2001;
+            padding: 2rem;
+            display: none;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .cart-modal.active { display: block; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+        .close-cart {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #64748b;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-cart:hover { color: var(--primary-blue); }
+
+        .cart-modal h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.5rem;
+        }
+
+        .cart-items-container {
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .cart-item-info { flex-grow: 1; }
+        .cart-item-title { font-weight: 600; color: var(--primary-blue); font-size: 0.95rem;}
+        .cart-item-price { color: #64748b; font-size: 0.85rem; }
+        .cart-item-remove { background: none; border: none; color: #ef4444; cursor: pointer; padding: 5px; }
+
+        .cart-total-section {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .checkout-form input, .checkout-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .checkout-form input:focus, .checkout-form textarea:focus { border-color: var(--accent-yellow); }
+
+        .btn-whatsapp {
+            background: #25D366; 
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp:hover { background: #1ebe57; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
+
+        /* --- SECTIONS STYLES --- */
+        .new-section {
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header-light {
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header-light h2 { font-size: 2.8rem; font-weight: 700; margin-bottom: 1rem;}
+        .section-header-light p { color: #cbd5e1; font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+
+        /* About Section */
+        #about {
+            background: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+        #about::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(11, 25, 44, 0.85);
+            z-index: 1;
+        }
+
+        /* NEW: Brands Section */
+        #brands { background: white; padding: 4rem 2rem; text-align: center; }
+        .brand-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 2rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-blue);
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+        .brand-card:hover { transform: translateY(-5px); border-color: var(--accent-yellow); color: var(--primary-blue); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+        /* Services Section */
+        #services {
+            background: var(--primary-blue);
+            position: relative;
+        }
+        #services::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 100% 0%, rgba(250, 204, 21, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 0% 100%, rgba(30, 62, 98, 0.5) 0%, transparent 50%);
+            z-index: 0;
+        }
+        #services .section-header h2 { color: white; }
+        #services .section-header p { color: #94a3b8; }
+        
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            transition: var(--transition);
+            text-align: center;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-yellow);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--accent-yellow);
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 10px rgba(250,204,21,0.3));
+        }
+        .service-card h3 { color: white !important; margin-bottom: 1rem; }
+        .service-card p { color: #cbd5e1 !important; font-size: 0.95rem; }
+
+        /* NEW: Projects Gallery */
+        #projects { background: var(--bg-light); }
+        .project-card {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 250px;
+        }
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .project-overlay {
+            position: absolute;
+            bottom: -100%; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(11,25,44,0.9), transparent);
+            padding: 2rem 1rem 1rem;
+            color: white;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+        }
+        .project-card:hover img { transform: scale(1.1); }
+        .project-card:hover .project-overlay { bottom: 0; }
+
+        /* Testimonials Section */
+        #testimonials {
+            background: linear-gradient(120deg, #f8fafc 0%, #f1f5f9 50%, #fffbeb 100%);
+            position: relative;
+        }
+        #testimonials::before {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%; top: 0; left: 0;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--accent-yellow);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .stars { color: var(--accent-yellow); margin-bottom: 1rem; font-size: 1.2rem; letter-spacing: 2px; }
+
+        /* NEW: FAQ Section */
+        #faq { background: white; }
+        .faq-card {
+            background: var(--bg-light);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            height: 100%;
+        }
+        .faq-card:hover { border-color: var(--primary-blue); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .faq-card h4 { color: var(--primary-blue); margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 10px; }
+        .faq-card h4 i { color: var(--accent-yellow); margin-top: 3px; }
+        .faq-card p { color: #64748b; font-size: 0.95rem; line-height: 1.6; }
+
+        /* Contact Section */
+        #contact {
+            background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+        }
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, rgba(11, 25, 44, 0.95) 0%, rgba(30, 62, 98, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+            outline: none;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent-yellow); background: white; }
+
+        /* Footer */
+        footer {
+            background: #060d17;
+            color: var(--text-light);
+            padding: 5rem 2rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 { color: var(--accent-yellow); margin-bottom: 1.5rem; font-size: 1.4rem; }
+        .footer-col a { color: #cbd5e1; text-decoration: none; display: block; margin-bottom: 0.8rem; transition: var(--transition); }
+        .footer-col a:hover { color: var(--accent-yellow); transform: translateX(5px); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.95rem;
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- TOAST NOTIFICATION STYLES --- */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .custom-toast {
+            background: white;
+            color: var(--primary-blue);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            border-left: 4px solid #25D366;
+            animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards, fadeOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards 2.7s;
+            opacity: 0;
+            transform: translateX(100%);
+        }
+
+        .custom-toast i { color: #25D366; font-size: 1.3rem; }
+
+        @keyframes slideInRight { to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateY(-10px); } }
+
+        /* --- MOBILE APP RESPONSIVENESS (WITH STRICT 3-COLUMN OVERRIDE AS REQUESTED) --- */
+        @media (max-width: 768px) {
+            body { padding-bottom: 80px; }
+            .hero-title { font-size: 2.5rem; margin-top: 2rem; }
+            .btn-group { flex-direction: column; }
+            
+            /* Enforcing 3 Column Grid on Mobile across all sections */
+            .shop-container { grid-template-columns: 1fr; } 
+            .filters { position: static; margin-bottom: 1.5rem; } 
+            
+            /* The specific 3-column override for mobile */
+            .responsive-grid, .product-grid { 
+                grid-template-columns: repeat(3, 1fr) !important; 
+                gap: 0.5rem !important; 
+            }
+
+            /* Scaling down internal elements so they physically fit in 3 small mobile columns */
+            .product-card { border-radius: 6px; }
+            .product-img { height: 80px; }
+            .product-info { padding: 0.5rem; }
+            .product-category { font-size: 0.5rem; }
+            .product-title { font-size: 0.7rem; margin: 0.2rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .product-price { font-size: 0.8rem; }
+            .add-to-cart { padding: 0.4rem; font-size: 0.6rem; margin-top: 0.5rem; }
+
+            .service-card { padding: 1rem 0.5rem; border-radius: 8px;}
+            .service-card i { font-size: 1.5rem; margin-bottom: 0.5rem;}
+            .service-card h3 { font-size: 0.75rem; margin-bottom: 0.3rem;}
+            .service-card p { font-size: 0.6rem; line-height: 1.2; }
+
+            .testimonial-card { padding: 1rem 0.5rem; }
+            .testimonial-card .stars { font-size: 0.8rem; margin-bottom: 0.5rem; }
+            .testimonial-card p { font-size: 0.65rem; line-height: 1.3; margin-bottom: 0.8rem; }
+            .testimonial-card strong { font-size: 0.7rem; }
+            .testimonial-card small { font-size: 0.55rem; }
+
+            .project-card { height: 100px; border-radius: 6px; }
+            .project-overlay h3 { font-size: 0.7rem; }
+            .project-overlay p { font-size: 0.5rem; }
+
+            .faq-card { padding: 0.8rem 0.5rem; }
+            .faq-card h4 { font-size: 0.75rem; gap: 5px; }
+            .faq-card h4 i { font-size: 0.7rem; }
+            .faq-card p { font-size: 0.6rem; line-height: 1.2; }
+
+            .brand-card { padding: 1rem 0.5rem; font-size: 0.8rem; }
+
+            nav { padding: 1rem; }
+            nav.scrolled { padding: 0.8rem 1rem; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: none; }
+            .bottom-nav { display: flex; }
+            
+            .new-section, #shop { padding: 3rem 0.5rem; }
+            .section-header h2, .section-header-light h2 { font-size: 1.8rem; }
+            .cart-modal { width: 95%; padding: 1.5rem; }
+
+            #toast-container { bottom: 100px; left: 10px; right: 10px; }
+            .custom-toast { width: 100%; justify-content: flex-start; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#hero" class="logo">
+            <i class="fa-solid fa-bolt"></i>
+            Gayatri<span>Electricals</span>
+        </a>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#shop">Products</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+            <button class="cart-btn" onclick="toggleCart()"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count" id="cartBadgeTop">0</span></button>
+        </div>
+        <button class="cart-btn d-md-none" style="display: none;" onclick="toggleCart()"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count" id="cartBadgeMobileTop">0</span></button>
+    </nav>
+
+    <div class="bottom-nav">
+        <a href="#hero" class="active" onclick="setActiveNav(this)"><i class="fa-solid fa-house"></i>Home</a>
+        <a href="#shop" onclick="setActiveNav(this)"><i class="fa-solid fa-box-open"></i>Shop</a>
+        <a href="#services" onclick="setActiveNav(this)"><i class="fa-solid fa-screwdriver-wrench"></i>Services</a>
+        <a href="#contact" onclick="setActiveNav(this)"><i class="fa-solid fa-phone"></i>Contact</a>
+        <button class="cart-btn-mobile" onclick="toggleCart()">
+            <i class="fa-solid fa-cart-shopping"></i>Cart
+            <span class="cart-count" id="cartBadgeBottom" style="top: -5px; right: 5px;">0</span>
+        </button>
+    </div>
+
+    <header id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Powering Your World with <br> <span class="glow-text">Quality Electrical Solutions</span></h1>
+            <p class="hero-subtitle">From home essentials to industrial solutions – trusted by thousands for reliability, affordability, and expert service.</p>
+            <div class="btn-group">
+                <a href="#shop" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#services" class="btn btn-outline">Explore Services</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="brands" class="new-section">
+        <div class="section-content">
+            <div class="section-header">
+                <h2>Top Brands We Trust</h2>
+                <p style="color: #64748b;">Providing you only the highest quality products from industry leaders.</p>
+            </div>
+            <div class="responsive-grid brands-grid">
+                <div class="brand-card">Havells</div>
+                <div class="brand-card">Polycab</div>
+                <div class="brand-card">Anchor</div>
+                <div class="brand-card">Legrand</div>
+                <div class="brand-card">Crompton</div>
+                <div class="brand-card">V-Guard</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="new-section">
+        <div class="section-content">
+            <div class="section-header-light">
+                <h2>About Gayatri Electricals</h2>
+                <p>Proudly serving Visakhapatnam and Andhra Pradesh since 2008. We bring reliable power to homes, businesses, and industries with premium products and expert craftsmanship.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto;">
+                <div>
+                    <h3 style="color: var(--accent-yellow); font-size: 1.8rem; margin-bottom: 1rem;">Our Story</h3>
+                    <p style="color: #cbd5e1; line-height: 1.7; font-size: 1.1rem;">Starting as a small shop in Visakhapatnam, we have grown into a trusted name in electrical solutions. With a team of certified electricians and a passion for quality, we deliver products that last and service that exceeds expectations.</p>
+                    <div style="display: flex; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-yellow);">15+</div>
+                            <p style="color: #cbd5e1; margin-top: 0.3rem;">Years</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-yellow);">10k+</div>
+                            <p style="color: #cbd5e1; margin-top: 0.3rem;">Customers</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-yellow);">50+</div>
+                            <p style="color: #cbd5e1; margin-top: 0.3rem;">Brands</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 2.5rem; border-radius: 16px; color: white; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                    <h4 style="margin-bottom: 1.5rem; color: var(--accent-yellow); font-size: 1.3rem;">Why Choose Us?</h4>
+                    <ul style="list-style: none; line-height: 2.2;">
+                        <li><i class="fa-solid fa-check" style="color: var(--accent-yellow); margin-right: 1rem;"></i> Genuine products with warranty</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--accent-yellow); margin-right: 1rem;"></i> Same-day installation in Visakhapatnam</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--accent-yellow); margin-right: 1rem;"></i> Expert technical support 24×7</li>
+                        <li><i class="fa-solid fa-check" style="color: var(--accent-yellow); margin-right: 1rem;"></i> Eco-friendly & energy-efficient solutions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop">
+        <div class="section-header">
+            <h2>Our Products</h2>
+            <p style="color: #64748b;">Browse our extensive catalog of premium electrical components.</p>
+        </div>
+
+        <div class="shop-container">
+            <aside class="filters">
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search products...">
+                
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Lighting">Lighting Solutions</option>
+                        <option value="Wiring">Wiring & Cables</option>
+                        <option value="Switches">Switches & Boards</option>
+                        <option value="Appliances">Fans & Appliances</option>
+                        <option value="Power">Batteries & Power Backup</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Sort By Price</h4>
+                    <select id="priceSort">
+                        <option value="default">Default</option>
+                        <option value="low-high">Low to High</option>
+                        <option value="high-low">High to Low</option>
+                    </select>
+                </div>
+            </aside>
+
+            <main class="product-grid" id="productGrid">
+                </main>
+        </div>
+    </section>
+
+    <section id="services" class="new-section">
+        <div class="section-content">
+            <div class="section-header">
+                <h2>Our Expert Services</h2>
+                <p>From planning to installation — we handle everything with precision and care.</p>
+            </div>
+            <div class="responsive-grid">
+                <div class="service-card">
+                    <i class="fa-solid fa-plug"></i>
+                    <h3>Electrical Installation</h3>
+                    <p>Complete home & commercial wiring, new connections, and panel upgrades.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <h3>Repair & Maintenance</h3>
+                    <p>Fast troubleshooting, fault repair, and annual maintenance contracts.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <h3>Smart Lighting</h3>
+                    <p>LED retrofits, home automation, and energy-efficient lighting design.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-solar-panel"></i>
+                    <h3>Solar & Backup</h3>
+                    <p>Solar panel installation, heavy-duty inverter setup, and UPS solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="new-section">
+        <div class="section-content">
+            <div class="section-header">
+                <h2>Our Recent Work</h2>
+                <p style="color: #64748b;">Take a look at some of the electrical installations we've completed recently.</p>
+            </div>
+            <div class="responsive-grid projects-grid">
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=500&h=400&fit=crop" alt="Office Wiring">
+                    <div class="project-overlay">
+                        <h3>Commercial Wiring</h3>
+                        <p>IT Park, MVP Colony</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500&h=400&fit=crop" alt="Smart Home">
+                    <div class="project-overlay">
+                        <h3>Smart Home Lighting</h3>
+                        <p>Luxury Villa, Beach Road</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=500&h=400&fit=crop" alt="Solar Setup">
+                    <div class="project-overlay">
+                        <h3>Solar Panel Installation</h3>
+                        <p>Industrial Area, Gajuwaka</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="new-section">
+        <div class="section-content">
+            <div class="section-header">
+                <h2 style="color: var(--primary-blue);">What Our Customers Say</h2>
+                <p style="max-width: 600px; margin: 0 auto; color: #64748b;">Real stories from homes and businesses across Visakhapatnam.</p>
+            </div>
+            <div class="responsive-grid testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p style="font-style: italic; margin-bottom: 1.5rem; color: #475569; line-height: 1.6;">"The team installed my entire home wiring in just 2 days. Professional, clean work and great prices. Highly recommended!"</p>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0b192c; font-weight: bold;">RK</div>
+                        <div>
+                            <strong style="color: var(--primary-blue);">Ramesh Kumar</strong><br>
+                            <small style="color: #94a3b8;">Homeowner</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★☆</div>
+                    <p style="font-style: italic; margin-bottom: 1.5rem; color: #475569; line-height: 1.6;">"Switched to Gayatri for our factory power backup. Their solar solution saved us 40% on bills. Excellent support!"</p>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0b192c; font-weight: bold;">SP</div>
+                        <div>
+                            <strong style="color: var(--primary-blue);">Srinivas Patnaik</strong><br>
+                            <small style="color: #94a3b8;">Factory Owner</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p style="font-style: italic; margin-bottom: 1.5rem; color: #475569; line-height: 1.6;">"Bought ceiling fans and smart switches. Delivery was super fast and the installation service was flawless. Best store!"</p>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0b192c; font-weight: bold;">AN</div>
+                        <div>
+                            <strong style="color: var(--primary-blue);">Anjali Naidu</strong><br>
+                            <small style="color: #94a3b8;">Resident</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="new-section">
+        <div class="section-content">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p style="color: #64748b;">Find answers to common questions about our products and services.</p>
+            </div>
+            <div class="responsive-grid faq-grid">
+                <div class="faq-card">
+                    <h4><i class="fa-solid fa-circle-question"></i> Do you provide home installation?</h4>
+                    <p>Yes, we have a team of certified electricians who provide professional installation services for all products purchased from our store across Visakhapatnam.</p>
+                </div>
+                <div class="faq-card">
+                    <h4><i class="fa-solid fa-circle-question"></i> Are your products covered by warranty?</h4>
+                    <p>Absolutely. All our branded electrical goods come with an official manufacturer's warranty. We also assist you with warranty claims if needed.</p>
+                </div>
+                <div class="faq-card">
+                    <h4><i class="fa-solid fa-circle-question"></i> Do you take commercial bulk orders?</h4>
+                    <p>Yes, we specialize in bulk supplies for builders, factories, and commercial spaces at special wholesale pricing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="new-section">
+        <div class="section-content">
+            <div class="section-header-light">
+                <h2>Get In Touch</h2>
+                <p>Have questions? Need a quote? We’re just a call away. Serving all of Visakhapatnam & nearby areas.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; max-width: 1100px; margin: 0 auto; align-items: center;">
+                <div>
+                    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(12px); padding: 3rem; border-radius: 16px;">
+                        <h3 style="color: var(--accent-yellow); margin-bottom: 2rem; font-size: 1.5rem;">Visit Our Store</h3>
+                        <p style="color: white; margin-bottom: 1.5rem; display: flex; gap: 15px;"><i class="fa-solid fa-map-marker-alt" style="color: var(--accent-yellow); font-size: 1.2rem; margin-top: 3px;"></i> <span>D.No. 12-45, Main Road, Gajuwaka,<br>Visakhapatnam, AP 530026</span></p>
+                        <p style="color: white; margin-bottom: 1.5rem; display: flex; gap: 15px;"><i class="fa-solid fa-phone" style="color: var(--accent-yellow); font-size: 1.2rem; margin-top: 3px;"></i> +91 89196 95571</p>
+                        <p style="color: white; display: flex; gap: 15px;"><i class="fa-solid fa-envelope" style="color: var(--accent-yellow); font-size: 1.2rem; margin-top: 3px;"></i> info@gayatricals.in</p>
+                        <div style="margin-top: 2.5rem; font-size: 1.8rem; display: flex; gap: 1.5rem;">
+                            <a href="#" style="color: white; transition: 0.3s;" onmouseover="this.style.color='#facc15'" onmouseout="this.style.color='white'"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="#" style="color: white; transition: 0.3s;" onmouseover="this.style.color='#facc15'" onmouseout="this.style.color='white'"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" style="color: white; transition: 0.3s;" onmouseover="this.style.color='#facc15'" onmouseout="this.style.color='white'"><i class="fa-brands fa-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="color: var(--primary-blue); margin-bottom: 1.5rem; font-size: 1.5rem;">Send us a message</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="tel" placeholder="Phone Number" required>
+                        <input type="email" placeholder="Email Address">
+                        <textarea rows="5" placeholder="Tell us what you need..." required></textarea>
+                        <button type="submit" style="background: var(--accent-yellow); color: var(--primary-blue); width: 100%; padding: 1.2rem; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(250,204,21,0.3);">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color: var(--text-light); font-size: 2rem; margin-bottom: 1.5rem; display: inline-flex;">
+                    <i class="fa-solid fa-bolt" style="margin-right: 8px;"></i>
+                    Gayatri<span style="color: var(--accent-yellow);">Electricals</span>
+                </a>
+                <p style="opacity: 0.7; line-height: 1.6;">Your trusted partner for all electrical needs in Visakhapatnam since 2008. Quality you can power on.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="#shop">Shop Products</a>
+                <a href="#services">Our Services</a>
+                <a href="#projects">Recent Projects</a>
+                <a href="#testimonials">Customer Stories</a>
+                <a href="#faq">FAQs</a>
+            </div>
+            <div class="footer-col">
+                <h3>Categories</h3>
+                <a href="#shop">Lighting Solutions</a>
+                <a href="#shop">Wiring & Cables</a>
+                <a href="#shop">Switches & Boards</a>
+                <a href="#shop">Fans & Appliances</a>
+                <a href="#shop">Power Backup</a>
+            </div>
+            <div class="footer-col">
+                <h3>Stay Connected</h3>
+                <p style="opacity: 0.7; margin-bottom: 1rem;">Subscribe for exclusive offers.</p>
+                <div style="display: flex;">
+                    <input type="email" placeholder="Your email" style="flex: 1; padding: 0.9rem; border: none; border-radius: 6px 0 0 6px; outline: none; background: #1e293b; color: white;">
+                    <button style="background: var(--accent-yellow); color: var(--primary-blue); border: none; padding: 0 1.5rem; border-radius: 0 6px 6px 0; font-weight: bold; cursor: pointer;">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Gayatri Electricals • Made with ❤️ for the power that lights up Visakhapatnam
+        </div>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-modal" id="cartModal">
+        <button class="close-cart" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        <h2>Your Cart</h2>
+        
+        <div class="cart-items-container" id="cartItemsContainer">
+            <p style="color: #64748b; text-align: center; margin-top: 1rem;">Your cart is currently empty.</p>
+        </div>
+        
+        <div class="cart-total-section">
+            <span>Total:</span>
+            <span id="cartTotalValue">₹0</span>
+        </div>
+
+        <form class="checkout-form" id="checkoutForm">
+            <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.1rem;">Checkout Details</h3>
+            <input type="text" id="custName" placeholder="Full Name" required>
+            <input type="tel" id="custPhone" placeholder="Phone Number" required>
+            <textarea id="custAddress" rows="3" placeholder="Delivery Address" required></textarea>
+            <button type="submit" class="btn-whatsapp">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem;"></i> Order via WhatsApp
+            </button>
+        </form>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // 1. Sticky Navbar Logic
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // App-like Bottom Nav Active State logic
+        function setActiveNav(element) {
+            document.querySelectorAll('.bottom-nav a').forEach(a => a.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // -------------------------------------------------------------------------
+        // 2. PRODUCT DATA - REPLACE THE "image" URLs FOR EACH SPECIFIC PRODUCT
+        // -------------------------------------------------------------------------
+        const products = [
+            // LIGHTING
+            { id: 1, name: "LED Bulb 9W", category: "Lighting", price: 150, image: "./img/ledbulb.jpg" },
+            { id: 2, name: "Tube Light 20W", category: "Lighting", price: 250, image: "./img/tubelight.jpg" },
+            { id: 3, name: "Decorative Chandelier", category: "Lighting", price: 4500, image: "./img/chandliar.jpg" },
+            { id: 4, name: "Outdoor Floodlight", category: "Lighting", price: 1200, image: "./img/outdoor floldlight.jpg" },
+            { id: 5, name: "Smart LED Panel", category: "Lighting", price: 800, image: "./img/smart led.jpg" },
+            { id: 6, name: "Night Lamp", category: "Lighting", price: 200, image: "./img/night lamp.jpg" },
+            
+            // WIRING
+            { id: 7, name: "Copper Wire 1mm", category: "Wiring", price: 950, image: "./img/copper.jpg" },
+            { id: 8, name: "Heavy Duty Cable 4mm", category: "Wiring", price: 2100, image: "./img/heavy duty.jpg" },
+            { id: 9, name: "Network Cable CAT6", category: "Wiring", price: 1500, image: "./img/network cable.jpg" },
+            { id: 10, name: "Extension Cord 5m", category: "Wiring", price: 450, image: "./img/extendsion cord.jpg" },
+            { id: 11, name: "Submersible Flat Cable", category: "Wiring", price: 3200, image: "./img/submersible.jpg" },
+            { id: 12, name: "House Wire Coil", category: "Wiring", price: 1800, image: "./img/house wire.jpg" },
+
+            // SWITCHES
+            { id: 13, name: "Modular Switch 10A", category: "Switches", price: 80, image: "./img/modular switch.jpg" },
+            { id: 14, name: "Socket 16A", category: "Switches", price: 120, image: "./img/socket.jpg" },
+            { id: 15, name: "Switch Board Panel", category: "Switches", price: 350, image: "./img/switch board.jpg" },
+            { id: 16, name: "Smart WiFi Switch", category: "Switches", price: 900, image: "./img/smart wifi switch.jpg" },
+            { id: 17, name: "Regulator Fan Switch", category: "Switches", price: 250, image: "./img/regular fan switch.jpg" },
+            { id: 18, name: "MCB 32A", category: "Switches", price: 400, image: "./img/mcb.jpg" },
+
+            // APPLIANCES
+            { id: 19, name: "Ceiling Fan High Speed", category: "Appliances", price: 1800, image: "./img/ceiling fan.jpg" },
+            { id: 20, name: "Exhaust Fan", category: "Appliances", price: 900, image: "./img/exhaust fan.jpg" },
+            { id: 21, name: "Wall Fan", category: "Appliances", price: 1600, image: "./img/wall.jpg" },
+            { id: 22, name: "Water Heater 15L", category: "Appliances", price: 4200, image: "./img/water heater.jpg" },
+            { id: 23, name: "Room Heater", category: "Appliances", price: 1100, image: "./img/room heater.jpg" },
+            { id: 24, name: "Pedestal Fan", category: "Appliances", price: 2200, image: "./img/pedestal fan.jpg" },
+
+            // POWER
+            { id: 25, name: "Inverter 900VA", category: "Power", price: 4800, image: "./img/invator.jpg" },
+            { id: 26, name: "Tubular Battery 150Ah", category: "Power", price: 12500, image: "./img/tubular.jpg" },
+            { id: 27, name: "UPS System", category: "Power", price: 2500, image: "./img/ups.jpg" },
+            { id: 28, name: "Solar Panel 100W", category: "Power", price: 3500, image: "./img/solar panel.jpg" },
+            { id: 29, name: "Voltage Stabilizer", category: "Power", price: 1800, image: "./img/voltage stebilizer.jpg" },
+            { id: 30, name: "Dry Cell Battery Pack", category: "Power", price: 250, image: "./img/dry cell battery.jpg" }
+        ];
+
+        // 3. UI Rendering & Filtering Logic
+        const grid = document.getElementById('productGrid');
+        const searchInput = document.getElementById('searchInput');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const priceSort = document.getElementById('priceSort');
+
+        function renderProducts(items) {
+            grid.innerHTML = '';
+            
+            if(items.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #64748b; padding: 3rem;">No products found matching your criteria.</p>';
+                return;
+            }
+
+            items.forEach(product => {
+                const formattedPrice = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumSignificantDigits: 3 }).format(product.price);
+                
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.image}" class="product-img" alt="${product.name}" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">${formattedPrice}</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedCategory = categoryFilter.value;
+            const sortOrder = priceSort.value;
+
+            let filtered = products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(searchTerm);
+                const matchesCategory = selectedCategory === 'all' || p.category === selectedCategory;
+                return matchesSearch && matchesCategory;
+            });
+
+            if (sortOrder === 'low-high') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOrder === 'high-low') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            renderProducts(filtered);
+        }
+
+        searchInput.addEventListener('input', filterProducts);
+        categoryFilter.addEventListener('change', filterProducts);
+        priceSort.addEventListener('change', filterProducts);
+
+        renderProducts(products);
+
+        // --- TOAST NOTIFICATION SYSTEM ---
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'custom-toast';
+            
+            toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // --- CART & WHATSAPP CHECKOUT LOGIC ---
+        let cart = [];
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartUI();
+            
+            showToast(`Added <b>${product.name}</b> to cart!`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badges = [document.getElementById('cartBadgeTop'), document.getElementById('cartBadgeBottom'), document.getElementById('cartBadgeMobileTop')];
+            badges.forEach(badge => {
+                if(badge) {
+                    badge.innerText = cart.length;
+                    badge.style.display = cart.length > 0 ? 'block' : 'none';
+                }
+            });
+
+            const container = document.getElementById('cartItemsContainer');
+            const totalDisplay = document.getElementById('cartTotalValue');
+            
+            container.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: #64748b; text-align: center; margin-top: 1rem;">Your cart is currently empty.</p>';
+                totalDisplay.innerText = '₹0';
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                const formattedPrice = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumSignificantDigits: 3 }).format(item.price);
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">${formattedPrice}</div>
+                    </div>
+                    <button class="cart-item-remove" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i></button>
+                `;
+                container.appendChild(itemDiv);
+            });
+
+            totalDisplay.innerText = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumSignificantDigits: 3 }).format(total);
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            const overlay = document.getElementById('cartOverlay');
+            
+            if(modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                overlay.classList.remove('active');
+            } else {
+                modal.classList.add('active');
+                overlay.classList.add('active');
+            }
+        }
+
+        // WhatsApp Checkout Handler
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add some products before checking out.");
+                return;
+            }
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+
+            let orderMessage = `*New Order from Gayatri Electricals*%0A%0A`;
+            orderMessage += `*Customer Details:*%0A👤 Name: ${name}%0A📞 Phone: ${phone}%0A📍 Address: ${address}%0A%0A`;
+            orderMessage += `*Order Items:*%0A`;
+
+            let totalAmount = 0;
+            cart.forEach((item, index) => {
+                orderMessage += `${index + 1}. ${item.name} - ₹${item.price}%0A`;
+                totalAmount += item.price;
+            });
+
+            orderMessage += `%0A*Total Amount: ₹${totalAmount}*`;
+            
+            // Redirect to WhatsApp Number provided
+            const whatsappNumber = "918919695571";
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${orderMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // Contact form handler
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showToast('Thank you! We will contact you shortly.');
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
